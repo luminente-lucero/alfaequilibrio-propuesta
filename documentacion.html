@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINENTE | Documentación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --grid: rgba(0, 242, 255, 0.15); --accent: #00F2FF; --bg: #030303; }
+        body { background: var(--bg); color: #FFFFFF; font-family: 'JetBrains Mono', monospace; margin: 0; overflow-x: hidden; }
+        .wireframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background-image: linear-gradient(var(--grid) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px); background-size: 50px 50px; opacity: 0.3; }
+        
+        /* --- UI DECORATIONS --- */
+        nav { background: rgba(3, 3, 3, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0, 242, 255, 0.3); }
+        .nav-active { color: var(--accent); border-bottom: 2px solid var(--accent); text-shadow: 0 0 10px var(--accent); }
+        
+        /* Tech-Cards con Esquinas Cortadas */
+        .tech-card { 
+            background: rgba(10, 10, 10, 0.9); 
+            border: 1px solid rgba(0, 242, 255, 0.1); 
+            clip-path: polygon(0 0, 93% 0, 100% 12%, 100% 100%, 7% 100%, 0% 88%);
+            transition: 0.3s ease;
+            position: relative;
+        }
+        .tech-card:hover { transform: translateY(-5px); border-color: rgba(0, 242, 255, 0.4); background: rgba(0, 242, 255, 0.03); }
+        .tech-card::before { content: ''; position: absolute; top: 0; left: 0; width: 30px; height: 2px; background: var(--accent); }
+        .tech-card::after { content: ''; position: absolute; bottom: 0; right: 0; width: 30px; height: 2px; background: var(--accent); }
+
+        .btn-hex { border: 1px solid #333; color: #666; font-size: 9px; padding: 5px 10px; transition: 0.3s; }
+        .btn-hex:hover { border-color: var(--accent); color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="wireframe"></div>
+    
+    <nav class="fixed w-full z-50 flex justify-between items-center p-6 px-12 border-b border-cyan-500/20">
+        <div class="font-['Orbitron'] font-bold text-cyan-400 text-sm tracking-[0.4em]">.ALFA_EQUILIBRIO.com</div>
+        <div class="flex space-x-12 text-[11px] font-bold uppercase tracking-[0.2em]">
+            <a href="index.html" class="text-gray-500 hover:text-cyan-400 transition pb-1">Inicio</a>
+            <a href="documentacion.html" class="nav-active pb-1">Documentación</a>
+            <a href="financiacion.html" class="text-gray-500 hover:text-cyan-400 transition pb-1">Financiación</a>
+        </div>
+    </nav>
+
+    <section class="pt-36 pb-20 px-12 md:px-32 max-w-7xl mx-auto">
+        <div class="mb-16 border-b border-white/10 pb-8 relative">
+            <div class="absolute -top-6 -left-6 text-cyan-800 text-[10px] font-mono">0100 0100</div>
+            <span class="text-cyan-500 text-xs font-bold tracking-[0.6em] mb-4 block uppercase">// REPORTE_TÉCNICO_OMEGA</span>
+            <h2 class="font-['Orbitron'] text-5xl md:text-7xl text-white uppercase font-black tracking-tighter">DOCUMENTACIÓN_V1</h2>
+            <div class="absolute bottom-0 left-0 w-1/4 h-0.5 bg-cyan-500"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            
+            <div class="tech-card p-10 relative">
+                <span class="absolute top-4 right-6 text-gray-700 text-[9px]">0xF4_GAMMA</span>
+                <h4 class="text-cyan-400 font-bold mb-5 uppercase text-xs tracking-widest border-b border-cyan-900 pb-2">01. Monitoreo EEG Gamma</h4>
+                <p class="text-white text-base leading-relaxed">Captura de bioseñales de 40Hz para detectar el deterioro cognitivo. Procesamiento en tiempo real para estabilización sináptica activa.</p>
+                <div class="mt-6 w-full h-1 bg-cyan-950"></div>
+            </div>
+
+            <div class="tech-card p-10 relative">
+                <span class="absolute top-4 right-6 text-gray-700 text-[9px]">0xA2_AUDIO</span>
+                <h4 class="text-cyan-400 font-bold mb-5 uppercase text-xs tracking-widest border-b border-cyan-900 pb-2">02. Conducción Ósea Direccional</h4>
+                <p class="text-white text-base leading-relaxed">Asistencia por voz mediante vibración temporal. Mantiene el canal auditivo libre para percibir el entorno real.</p>
+                <div class="mt-6 w-full h-1 bg-cyan-950"></div>
+            </div>
+
+            <div class="tech-card p-10 relative">
+                <span class="absolute top-4 right-6 text-gray-700 text-[9px]">0x09_AI_LOGIC</span>
+                <h4 class="text-cyan-400 font-bold mb-5 uppercase text-xs tracking-widest border-b border-cyan-900 pb-2">03. Edge AI Mnemósine</h4>
+                <p class="text-white text-base leading-relaxed">Algoritmo predictivo local para desorientación. Privacidad total; los datos nunca abandonan el nodo intrauricular.</p>
+                <div class="mt-6 w-full h-1 bg-cyan-950"></div>
+            </div>
+
+            <div class="tech-card p-10 border-dashed border-cyan-900 bg-transparent flex flex-col justify-center text-center">
+                <p class="text-gray-600 text-[10px] uppercase mb-8 tracking-widest">Protocolos de ensamblaje y firmware de grado médico.</p>
+                <div class="flex flex-col gap-3 max-w-xs mx-auto w-full">
+                    <button class="btn-hex uppercase">Download_Esquemas_V1.pdf</button>
+                    <button class="btn-hex uppercase">Download_API_Core.zip</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="p-12 text-center border-t border-white/5">
+        <p class="text-[8px] text-gray-700 tracking-[0.5em] uppercase">Data Secured // Neural Integrity Protocol // Luminente 2026</p>
+    </footer>
+</body>
+</html>
