@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminente | Financiación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --grid: rgba(0, 242, 255, 0.15); --accent: #00F2FF; --bg: #030303; }
+        body { background: var(--bg); color: #FFFFFF; font-family: 'JetBrains Mono', monospace; margin: 0; overflow-x: hidden; }
+        .wireframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background-image: radial-gradient(circle at 1px 1px, var(--accent) 1.5px, transparent 0); background-size: 60px 60px; opacity: 0.2; }
+        
+        /* --- UI DECORATIONS --- */
+        nav { background: rgba(3, 3, 3, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0, 242, 255, 0.3); }
+        .nav-active { color: var(--accent); border-bottom: 2px solid var(--accent); text-shadow: 0 0 10px var(--accent); }
+        
+        .finance-panel {
+            background: rgba(5, 5, 5, 0.9);
+            border: 1px solid rgba(0, 242, 255, 0.15);
+            position: relative;
+            clip-path: polygon(0 0, 95% 0, 100% 10%, 100% 100%, 5% 100%, 0 90%);
+        }
+        .finance-panel::before { content: '['; position: absolute; left: 10px; top: 10px; color: var(--accent); font-weight: bold; }
+        .finance-panel::after { content: ']'; position: absolute; right: 10px; top: 10px; color: var(--accent); font-weight: bold; }
+
+        .btn-acquire {
+            background: var(--accent);
+            color: #000;
+            font-weight: 900;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+            transition: 0.4s;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+        .btn-acquire:hover { background: #FFF; box-shadow: 0 0 30px rgba(0, 242, 255, 0.8); transform: scale(1.05) skewX(-2deg); }
+    </style>
+</head>
+<body>
+    <div class="wireframe"></div>
+    
+    <nav class="fixed w-full z-50 flex justify-between items-center p-6 px-12 border-b border-cyan-500/20">
+        <div class="font-['Orbitron'] font-bold text-cyan-400 text-sm tracking-[0.4em]">.ALFA_EQUILIBRIO.com</div>
+        <div class="flex space-x-12 text-[11px] font-bold uppercase tracking-[0.2em]">
+            <a href="index.html" class="text-gray-500 hover:text-cyan-400 transition pb-1">Inicio</a>
+            <a href="documentacion.html" class="text-gray-500 hover:text-cyan-400 transition pb-1">Documentación</a>
+            <a href="financiacion.html" class="nav-active pb-1">Financiación</a>
+        </div>
+    </nav>
+
+    <div class="fixed top-1/2 left-10 text-gray-800 font-mono text-[9px] -translate-y-1/2 hidden lg:block">
+        <p>111001010101</p><p>001010111110</p><p>110010101001</p><p>010101110101</p>
+    </div>
+
+    <section class="min-h-screen pt-40 pb-20 px-12 text-center max-w-5xl mx-auto flex flex-col items-center">
+        <div class="relative">
+            <span class="text-cyan-500 text-xs font-bold tracking-[0.8em] mb-4 block uppercase">// RECURSOS_PARA_ALFA_EQUILIBRIO</span>
+            <div class="absolute -left-10 top-0 h-full w-0.5 bg-cyan-900"></div>
+            <h2 class="font-['Orbitron'] text-5xl md:text-7xl text-white mb-16 uppercase font-black tracking-tighter Glitch-effect">FINANCIACIÓN</h2>
+        </div>
+        
+        <div class="finance-panel p-16 md:p-20 relative w-full backdrop-blur-xl">
+            <div class="absolute top-4 right-8 p-2 border border-gray-800">
+                <span class="text-[9px] text-gray-700 font-mono">STATUS: PENDING_AUTH</span>
+            </div>
+            
+            <span class="status-pill text-cyan-400 border border-cyan-400/20 text-[9px] px-3 py-1 mb-4 inline-block uppercase tracking-widest">DISPOSITIVO_v.01</span>
+            
+            <h3 class="text-white text-xl md:text-2xl font-black uppercase tracking-[0.4em] mb-6 font-['Orbitron']">Modo de Colaboración</h3>
+            <p class="text-gray-400 text-sm mb-12 leading-relaxed max-w-lg mx-auto font-light">Incluye acceso a prototipos e información periódica de los dispositivos</p>
+            
+            <div class="text-7xl md:text-8xl font-black text-white mb-16 font-['Orbitron'] tracking-tighter relative inline-block">
+                Ξ 0,99$
+                <span class="absolute -bottom-6 left-0 w-full h-1 bg-cyan-950"></span>
+            </div>
+            
+            <button class="btn-acquire px-16 py-6 font-black uppercase text-xs tracking-[0.3em] w-full max-w-md">
+                Financiar dispositivo
+            </button>
+            
+            <div class="mt-16 text-[8px] text-gray-800 uppercase tracking-[0.5em] font-bold border-t border-white/5 pt-6">
+                Transacción Cifrada_AES-256 // Protocolo Ethereum // Red_Luminente_Lab 2026
+            </div>
+        </div>
+    </section>
+
+    <footer class="fixed bottom-6 left-12">
+        <div class="text-[9px] text-cyan-950 tracking-[1.5em] uppercase">Auth Level: Root_Admin</div>
+    </footer>
+</body>
+</html>
